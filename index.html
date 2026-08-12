@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0712">
+
+<title>Happy Birthday Saroo Insaan 🎂</title>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    :root {
+        --gold: #f6d58a;
+        --gold-light: #fff1c4;
+        --pink: #f3a6b9;
+        --cream: #fff8e8;
+        --dark: #08060d;
+    }
+
+    body {
+        min-height: 100vh;
+        overflow: hidden;
+        background:
+            radial-gradient(circle at 50% 30%, #28152c 0%, #110b18 35%, #050408 100%);
+        color: white;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    /* ---------------- BACKGROUND ---------------- */
+
+    .background-glow {
+        position: fixed;
+        width: 70vw;
+        height: 70vw;
+        max-width: 700px;
+        max-height: 700px;
+        left: 50%;
+        top: 40%;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(
+            circle,
+            rgba(243,166,185,.16),
+            rgba(246,213,138,.06) 35%,
+            transparent 70%
+        );
+        filter: blur(15px);
+        pointer-events: none;
+    }
+
+    .stars {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: .7;
+    }
+
+    .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: #fff;
+        border-radius: 50%;
+        animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+        0%, 100% { opacity: .15; transform: scale(.7); }
+        50% { opacity: 1; transform: scale(1.5); }
+    }
+
+    /* ---------------- MAIN ---------------- */
+
+    .scene {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .screen {
+        position: absolute;
+        width: min(900px, 94vw);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(25px) scale(.97);
+        transition:
+            opacity .8s ease,
+            transform .8s ease,
+            visibility .8s;
+    }
+
+    .screen.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+    }
+
+    /* ---------------- TYPOGRAPHY ---------------- */
+
+    .eyebrow {
+        color: var(--gold);
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        font-size: 11px;
+        font-weight: 500;
+        margin-bottom: 18px;
+    }
+
+    h1 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(52px, 11vw, 110px);
+        line-height: .85;
+        font-weight: 600;
+        color: var(--cream);
+        text-shadow:
+            0 0 20px rgba(246,213,138,.16),
+            0 0 60px rgba(243,166,185,.08);
+    }
+
+    h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(42px, 8vw, 80px);
+        line-height: .95;
+        color: var(--gold-light);
+        font-weight: 600;
+    }
+
+    .subtitle {
+        margin: 22px auto 0;
+        max-width: 620px;
+        color: rgba(255,255,255,.72);
+        line-height: 1.8;
+        font-size: 14px;
+        font-weight: 300;
+    }
+
+    /* ---------------- TEDDY ---------------- */
+
+    .teddy-container {
+        margin: 0 auto 25px;
+        width: 150px;
+        height: 150px;
+        position: relative;
+        animation: teddyFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes teddyFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .teddy {
+        position: absolute;
+        width: 92px;
+        height: 92px;
+        left: 29px;
+        top: 35px;
+        background: linear-gradient(145deg, #c98762, #8f563e);
+        border-radius: 48% 48% 45% 45%;
+        box-shadow:
+            inset -8px -8px 15px rgba(0,0,0,.15),
+            0 20px 35px rgba(0,0,0,.25);
+    }
+
+    .ear {
+        position: absolute;
+        width: 38px;
+        height: 38px;
+        top: 12px;
+        background: #a96549;
+        border-radius: 50%;
+    }
+
+    .ear.left { left: 16px; }
+    .ear.right { right: 16px; }
+
+    .ear::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        left: 9px;
+        top: 9px;
+        background: #e7a482;
+        border-radius: 50%;
+    }
+
+    .eye {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        background: #201216;
+        border-radius: 50%;
+        top: 40px;
+    }
+
+    .eye.left { left: 28px; }
+    .eye.right { right: 28px; }
+
+    .nose {
+        position: absolute;
+        width: 15px;
+        height: 11px;
+        background: #3c2020;
+        border-radius: 50%;
+        left: 39px;
+        top: 51px;
+    }
+
+    .mouth {
+        position: absolute;
+        width: 23px;
+        height: 11px;
+        left: 34px;
+        top: 60px;
+        border-bottom: 2px solid #3c2020;
+        border-radius: 0 0 50% 50%;
+    }
+
+    .body {
+        position: absolute;
+        width: 82px;
+        height: 60px;
+        left: 34px;
+        top: 103px;
+        background: linear-gradient(145deg, #b87354, #814936);
+        border-radius: 45% 45% 30% 30%;
+    }
+
+    /* ---------------- BUTTON ---------------- */
+
+    .btn {
+        margin-top: 32px;
+        border: 1px solid rgba(246,213,138,.55);
+        background: rgba(246,213,138,.07);
+        color: var(--gold-light);
+        padding: 14px 30px;
+        border-radius: 999px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: .35s ease;
+        backdrop-filter: blur(10px);
+    }
+
+    .btn:hover {
+        background: rgba(246,213,138,.16);
+        box-shadow: 0 0 30px rgba(246,213,138,.12);
+        transform: translateY(-2px);
+    }
+
+    /* ---------------- COUNTDOWN ---------------- */
+
+    .count-number {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(150px, 35vw, 300px);
+        color: var(--gold-light);
+        line-height: .8;
+        text-shadow: 0 0 60px rgba(246,213,138,.2);
+        animation: numberPulse .9s ease;
+    }
+
+    @keyframes numberPulse {
+        0% { transform: scale(1.4); opacity: 0; }
+        50% { transform: scale(.95); opacity: 1; }
+        100% { transform: scale(1); }
+    }
+
+    /* ---------------- CAKE ---------------- */
+
+    .cake-area {
+        margin: 25px auto 0;
+        position: relative;
+        width: 260px;
+        height: 230px;
+    }
+
+    .plate {
+        position: absolute;
+        width: 260px;
+        height: 18px;
+        bottom: 10px;
+        left: 0;
+        background: linear-gradient(#e9d7c5, #9e8374);
+        border-radius: 50%;
+        box-shadow: 0 10px 20px rgba(0,0,0,.35);
+    }
+
+    .cake {
+        position: absolute;
+        width: 190px;
+        height: 105px;
+        left: 35px;
+        bottom: 25px;
+        background:
+            linear-gradient(
+                #f7d6bd 0 22%,
+                #b96575 22% 32%,
+                #f5c7ae 32% 55%,
+                #b96575 55% 65%,
+                #f5c7ae 65%
+            );
+        border-radius: 15px 15px 25px 25px;
+        box-shadow: 0 12px 25px rgba(0,0,0,.3);
+    }
+
+    .icing {
+        position: absolute;
+        top: -14px;
+        left: -5px;
+        width: 200px;
+        height: 30px;
+        background: #fff0e0;
+        border-radius: 50%;
+        box-shadow: 0 4px 5px rgba(0,0,0,.1);
+    }
+
+    .candle {
+        position: absolute;
+        width: 13px;
+        height: 60px;
+        bottom: 125px;
+        background: repeating-linear-gradient(
+            -45deg,
+            #f4d98b,
+            #f4d98b 6px,
+            #c86c79 6px,
+            #c86c79 12px
+        );
+        border-radius: 4px;
+    }
+
+    .c1 { left: 73px; }
+    .c2 { left: 123px; }
+    .c3 { left: 173px; }
+
+    .flame {
+        position: absolute;
+        width: 18px;
+        height: 28px;
+        bottom: 184px;
+        background: radial-gradient(
+            ellipse at center bottom,
+            #fff 0 15%,
+            #ffd45e 35%,
+            #ff8b30 65%,
+            transparent 70%
+        );
+        filter: drop-shadow(0 0 12px #ffb347);
+        animation: flame 0.6s infinite alternate;
+        transform-origin: bottom center;
+    }
+
+    .f1 { left: 71px; }
+    .f2 { left: 121px; }
+    .f3 { left: 171px; }
+
+    @keyframes flame {
+        from { transform: scale(.9) rotate(-3deg); }
+        to { transform: scale(1.15) rotate(4deg); }
+    }
+
+    .blown .flame {
+        animation: blowOut .55s forwards;
+    }
+
+    @keyframes blowOut {
+        0% { opacity: 1; transform: scale(1); }
+        100% {
+            opacity: 0;
+            transform: translateY(-20px) scale(.2);
+        }
+    }
+
+    /* ---------------- BLOW BUTTON ---------------- */
+
+    .blow-hint {
+        margin-top: 12px;
+        color: rgba(255,255,255,.55);
+        font-size: 12px;
+    }
+
+    /* ---------------- FINAL ---------------- */
+
+    .final-message {
+        margin-top: 25px;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(20px, 4vw, 30px);
+        color: rgba(255,255,255,.86);
+        line-height: 1.5;
+    }
+
+    .signature {
+        margin-top: 30px;
+        color: var(--gold);
+        letter-spacing: 3px;
+        font-size: 11px;
+        text-transform: uppercase;
+    }
+
+    .age {
+        display: inline-block;
+        margin-top: 22px;
+        padding: 8px 18px;
+        border: 1px solid rgba(246,213,138,.3);
+        border-radius: 999px;
+        color: rgba(255,255,255,.65);
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    /* ---------------- DIRECTED BY ---------------- */
+
+    .directed {
+        position: fixed;
+        right: 20px;
+        bottom: 16px;
+        z-index: 20;
+        color: rgba(255,255,255,.48);
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .directed span {
+        color: var(--gold);
+    }
+
+    /* ---------------- CONFETTI ---------------- */
+
+    .confetti {
+        position: fixed;
+        width: 8px;
+        height: 13px;
+        top: -20px;
+        z-index: 30;
+        pointer-events: none;
+        animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+        to {
+            transform:
+                translate3d(
+                    var(--x),
+                    110vh,
+                    0
+                )
+                rotate(var(--r));
+            opacity: 0;
+        }
+    }
+
+    /* ---------------- HEARTS ---------------- */
+
+    .heart {
+        position: fixed;
+        bottom: -30px;
+        color: var(--pink);
+        font-size: 18px;
+        z-index: 5;
+        pointer-events: none;
+        animation: heartRise 5s linear forwards;
+        opacity: .7;
+    }
+
+    @keyframes heartRise {
+        0% {
+            transform: translateY(0) scale(.7);
+            opacity: 0;
+        }
+
+        20% {
+            opacity: .7;
+        }
+
+        100% {
+            transform: translateY(-110vh) translateX(var(--drift)) scale(1.4);
+            opacity: 0;
+        }
+    }
+
+    /* ---------------- MOBILE ---------------- */
+
+    @media (max-width: 600px) {
+        .subtitle {
+            font-size: 13px;
+            max-width: 330px;
+        }
+
+        .teddy-container {
+            transform: scale(.85);
+            margin-bottom: 8px;
+        }
+
+        .directed {
+            right: 12px;
+            bottom: 10px;
+            font-size: 8px;
+        }
+
+        .cake-area {
+            transform: scale(.82);
+            margin-top: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<div class="stars" id="stars"></div>
+
+<main class="scene">
+
+    <!-- SCREEN 1 -->
+    <section class="screen active" id="screen1">
+
+        <div class="teddy-container">
+
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+
+            <div class="teddy">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+                <div class="mouth"></div>
+            </div>
+
+            <div class="body"></div>
+
+        </div>
+
+        <div class="eyebrow">A little something for you</div>
+
+        <h2>Saroo Insaan...</h2>
+
+        <p class="subtitle">
+            Someone very special has a little surprise waiting for you.
+            <br>
+            But first... you have to trust the teddy.
+        </p>
+
+        <button class="btn" onclick="startExperience()">
+            Begin the surprise
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 2 -->
+    <section class="screen" id="screen2">
+
+        <div class="eyebrow">Teddy says...</div>
+
+        <h2>Close your eyes.</h2>
+
+        <p class="subtitle">
+            Don't cheat. 🤫<br>
+            Just for a few seconds...
+        </p>
+
+    </section>
+
+
+    <!-- SCREEN 3 -->
+    <section class="screen" id="screen3">
+
+        <div class="eyebrow">Ready?</div>
+
+        <div class="count-number" id="countNumber">3</div>
+
+    </section>
+
+
+    <!-- SCREEN 4 -->
+    <section class="screen" id="screen4">
+
+        <div class="eyebrow">Make a wish...</div>
+
+        <h2>One breath.</h2>
+
+        <div class="cake-area" id="cakeArea">
+
+            <div class="flame f1"></div>
+            <div class="flame f2"></div>
+            <div class="flame f3"></div>
+
+            <div class="candle c1"></div>
+            <div class="candle c2"></div>
+            <div class="candle c3"></div>
+
+            <div class="cake">
+                <div class="icing"></div>
+            </div>
+
+            <div class="plate"></div>
+
+        </div>
+
+        <button class="btn" onclick="blowCandles()">
+            🌬 Blow the candles
+        </button>
+
+        <div class="blow-hint">
+            Make a wish first.
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 5 -->
+    <section class="screen" id="screen5">
+
+        <div class="eyebrow">And just like that...</div>
+
+        <h1>Happy Birthday</h1>
+
+        <h2 style="margin-top:15px;">Saroo Insaan ❤️</h2>
+
+        <div class="age">
+            20 looks good on you.
+        </div>
+
+        <p class="final-message">
+            May this new chapter bring you the kind of happiness
+            that stays, the kind of people who feel like home,
+            and countless moments worth remembering.
+            <br><br>
+            Here's to 20 — to growth, dreams, laughter,
+            beautiful memories, and everything still waiting for you.
+            <br><br>
+            <strong>Happy Birthday, Saroo.</strong><br>
+            Wishing you nothing but the very best for the future.
+        </p>
+
+        <div class="signature">
+            With a little love & a lot of thought
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- BOTTOM CORNER CREDIT -->
+<div class="directed">
+    Directed by <span>Malkin aka Don</span>
+</div>
+
+
+<script>
+
+    /* ============================================
+       STAR BACKGROUND
+    ============================================ */
+
+    const starsContainer = document.getElementById("stars");
+
+    for (let i = 0; i < 90; i++) {
+
+        const star = document.createElement("div");
+
+        star.className = "star";
+
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.animationDelay = Math.random() * 3 + "s";
+        star.style.opacity = Math.random();
+
+        starsContainer.appendChild(star);
+    }
+
+
+    /* ============================================
+       SCREEN CONTROL
+    ============================================ */
+
+    function showScreen(id) {
+
+        document.querySelectorAll(".screen").forEach(screen => {
+            screen.classList.remove("active");
+        });
+
+        document.getElementById(id).classList.add("active");
+    }
+
+
+    /* ============================================
+       START EXPERIENCE
+    ============================================ */
+
+    function startExperience() {
+
+        showScreen("screen2");
+
+        setTimeout(() => {
+
+            showScreen("screen3");
+
+            startCountdown();
+
+        }, 3000);
+    }
+
+
+    /* ============================================
+       COUNTDOWN
+    ============================================ */
+
+    function startCountdown() {
+
+        const countNumber = document.getElementById("countNumber");
+
+        const numbers = ["3", "2", "1"];
+
+        let index = 0;
+
+        function nextNumber() {
+
+            countNumber.innerText = numbers[index];
+
+            countNumber.style.animation = "none";
+
+            void countNumber.offsetWidth;
+
+            countNumber.style.animation = "numberPulse .9s ease";
+
+            index++;
+
+            if (index < numbers.length) {
+
+                setTimeout(nextNumber, 1000);
+
+            } else {
+
+                setTimeout(() => {
+
+                    showScreen("screen4");
+
+                }, 1000);
+
+            }
+        }
+
+        nextNumber();
+    }
+
+
+    /* ============================================
+       BLOW CANDLES
+    ============================================ */
+
+    function blowCandles() {
+
+        const cakeArea = document.getElementById("cakeArea");
+
+        cakeArea.classList.add("blown");
+
+        setTimeout(() => {
+
+            showScreen("screen5");
+
+            createConfetti();
+
+            createHearts();
+
+        }, 1300);
+    }
+
+
+    /* ============================================
+       CONFETTI
+    ============================================ */
+
+    function createConfetti() {
+
+        const colors = [
+            "#f6d58a",
+            "#f3a6b9",
+            "#fff1c4",
+            "#ffffff",
+            "#d78ca0"
+        ];
+
+        for (let i = 0; i < 150; i++) {
+
+            const piece = document.createElement("div");
+
+            piece.className = "confetti";
+
+            piece.style.left = Math.random() * 100 + "vw";
+
+            piece.style.background =
+                colors[Math.floor(Math.random() * colors.length)];
+
+            piece.style.setProperty(
+                "--x",
+                (Math.random() * 300 - 150) + "px"
+            );
+
+            piece.style.setProperty(
+                "--r",
+                (Math.random() * 1000 - 500) + "deg"
+            );
+
+            piece.style.animationDuration =
+                (Math.random() * 3 + 3) + "s";
+
+            piece.style.animationDelay =
+                Math.random() * .8 + "s";
+
+            document.body.appendChild(piece);
+
+            setTimeout(() => {
+                piece.remove();
+            }, 6000);
+        }
+    }
+
+
+    /* ============================================
+       FLOATING HEARTS
+    ============================================ */
+
+    function createHearts() {
+
+        const heartSymbols = ["♥", "♡", "✦", "❤"];
+
+        setInterval(() => {
+
+            const heart = document.createElement("div");
+
+            heart.className = "heart";
+
+            heart.innerText =
+                heartSymbols[
+                    Math.floor(Math.random() * heartSymbols.length)
+                ];
+
+            heart.style.left = Math.random() * 100 + "vw";
+
+            heart.style.setProperty(
+                "--drift",
+                (Math.random() * 200 - 100) + "px"
+            );
+
+            heart.style.animationDuration =
+                (Math.random() * 3 + 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+
+        }, 600);
+    }
+
+</script>
+
+</body>
+</html>
